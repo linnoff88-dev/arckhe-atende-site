@@ -5,7 +5,7 @@ Linux com Python 3.11+ (ou Docker com Compose), um domínio com HTTPS e um CLI d
 
 ## Com Docker
 ```bash
-git clone https://github.com/inematds/atende-site.git && cd atende-site
+git clone https://github.com/linnoff88-dev/arckhe-atende-site.git && cd atende-site
 cp .env.example .env && chmod 600 .env
 python3 -c "import secrets;print(secrets.token_hex(32))"   # cole em SESSAO_SEGREDO
 nano .env config.yaml
@@ -18,7 +18,7 @@ O CLI de IA precisa existir dentro do container. O caminho mais simples é rodar
 ## Sem Docker (systemd)
 ```bash
 sudo useradd -r -m -d /opt/atende-site atende
-sudo -u atende git clone https://github.com/inematds/atende-site.git /opt/atende-site
+sudo -u atende git clone https://github.com/linnoff88-dev/arckhe-atende-site.git /opt/atende-site
 cd /opt/atende-site && sudo -u atende python3 -m venv .venv && sudo -u atende .venv/bin/pip install -r requirements.txt
 sudo -u atende cp .env.example .env && sudo chmod 600 .env   # preencher
 sudo cp services/atende-site.service services/atende-site-backup.* /etc/systemd/system/

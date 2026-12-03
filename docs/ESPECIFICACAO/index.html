@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Especificacao — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-atende-site/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:2.5rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:.5rem auto;max-width:700px}
+.wrap{max-width:820px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.25rem;margin:1.5rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.2rem}
+.wrap li{margin:.4rem 0}
+.wrap a{color:#697B93}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>Especificacao</h1><p>ARCKHÉ AI</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-atende-site/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-atende-site/prompts/">Prompts</a><a href="https://linnoff88-dev.github.io/arckhe-atende-site/docs/">Docs</a></div>
+<div class="wrap">
+<p>Fonte única do projeto. Junta a especificação base (motor de atendimento) e o adendo (WhatsApp por Evolution, painel administrativo, avaliação e modos). Quando os dois divergem, a decisão está na seção 3.</p>
+<h2>1. Missão</h2>
+<p>Atender clientes 24 horas pelo <strong>chat do site</strong> e pelo <strong>WhatsApp</strong> usando <strong>somente</strong> as informações do site da empresa. Quando a base não tiver a resposta, encaminhar a dúvida ao <strong>grupo de vendedores no Telegram</strong>; a resposta do vendedor volta ao canal de origem. Entregar código, instalação, configuração, testes e documentação.</p>
+<p><strong>Fora do escopo:</strong> pesquisar outros sites; inventar preço, desconto ou condição; completar resposta comercial com conhecimento geral da IA; aprender sozinho com os vendedores; CRM, campanhas, prospecção, pagamentos, vendas ou alterações no site.</p>
+<h2>2. Requisitos (resumo por seção da especificação base)</h2>
+<table>
+<tr><th>§</th><th>Requisito</th><th>Onde está</th></tr>
+<tr><th>3</th><th>Um motor para os dois canais: pesquisa → geração → verificação → resposta ou encaminhamento</th><th>`app/atendimento/motor.py`</th></tr>
+<tr><th>4</th><th>`config.yaml` central; segredos só no `.env`</th><th>`config.yaml`, `.env.example`, `app/config.py`</th></tr>
+<tr><th>5</th><th>Coleta: sitemap, links internos, robots.txt, domínios autorizados, limites, anti-SSRF, sem IA</th><th>`app/coletor/`</th></tr>
+<tr><th>6</th><th>Texto original, versões, hash, datas, status</th><th>tabelas `paginas`, `versoes`</th></tr>
+<tr><th>7</th><th>RAG sem treino; blocos de 300–600 tokens sem separar produto/preço, pergunta/resposta, linhas de tabela</th><th>`app/conhecimento/blocos.py`</th></tr>
+<tr><th>8</th><th>Banco com migrações, índices, backup e restauração (SQLite; Postgres+pgvector como evolução)</th><th>`app/database.py`, `migrations/`</th></tr>
+<tr><th>9</th><th>Busca híbrida: texto, sinônimos, nomes, números, embeddings opcionais; referência ao item anterior</th><th>`app/pesquisa/`</th></tr>
+<tr><th>10–11</th><th>Prompt interno fixo e resposta em JSON validado (respondido, esclarecer, encaminhar, erro)</th><th>`prompts/`, `app/atendimento/ia.py`</th></tr>
+<tr><th>12</th><th>Verificação determinística + verificador de IA independente; reprovado → encaminha</th><th>`app/verificador/`</th></tr>
+<tr><th>13</th><th>Atualização a cada 60 min, incremental, sem confundir falha temporária com exclusão; base vencida → preço vai ao humano</th><th>`app/conhecimento/base.py`</th></tr>
+<tr><th>14</th><th>Widget de uma linha, sessão isolada, reconexão, anti-XSS e anti-spam</th><th>`widget/`, `app/api.py`</th></tr>
+<tr><th>15</th><th>WhatsApp: webhook autenticado, deduplicação, retentativas; só texto; Cloud API oficial em produção</th><th>`app/whatsapp/`</th></tr>
+<tr><th>16–17</th><th>Telegram: grupo privado, assumir/responder/encerrar, um vendedor por vez, IA suspensa no atendimento humano</th><th>`app/telegram/`, `motor.py`</th></tr>
+<tr><th>18</th><th>Mensagem de encaminhamento só depois de confirmar o envio; fila se o Telegram cair</th><th>`motor.py` (`mensagem_fila`)</th></tr>
+<tr><th>19</th><th>Estados persistentes: automatico, aguardando_vendedor, assumido, atendimento_humano, resposta_pendente, encerrado, falha</th><th>tabela `conversas`</th></tr>
+<tr><th>20</th><th>Código para o que é determinístico; cache só de respostas sem contexto individual, invalidado quando a fonte muda</th><th>`motor.py`, `base.py`</th></tr>
+<tr><th>21</th><th>Reaproveitar a infraestrutura existente (roteador de motores, quarentena, monitoramento) sem reconstruir</th><th>`ia.comando`/`campo_saida`, `config_mudancas`</th></tr>
+<tr><th>22</th><th>Falhas com retentativa limitada e espera progressiva; nunca loop infinito; falha ≠ ausência de conhecimento</th><th>`app/filas/`, tabela `falhas`</th></tr>
+<tr><th>23</th><th>Logs, `/saude` e `/pronto`; alertas operacionais fora do grupo comercial</th><th>`app/api.py`, `Telegram.alertar`</th></tr>
+<tr><th>24–25</th><th>Auditoria diária e melhoria semanal (propostas, nada aplicado sozinho)</th><th>`app/auditoria/`</th></tr>
+<tr><th>26</th><th>Segurança e LGPD</th><th>`docs/SEGURANCA.md`</th></tr>
+<tr><th>29</th><th>30 testes obrigatórios</th><th>`tests/test_obrigatorios.py`</th></tr>
+<tr><th>30</th><th>Critérios de aceitação medidos</th><th>`scripts/avaliar.py` → `docs/AVALIACAO.md`</th></tr>
+<tr><th>31</th><th>Escada AL3 → AL4 → AL5; mudanças de modelo/prompt/comportamento passam por quarentena</th><th>modos + `config_mudancas` + `aprovacoes`</th></tr>
+</table>
+<h2>3. Adendo e decisões</h2>
+<table>
+<tr><th>Tema</th><th>Decisão</th></tr>
+<tr><th>WhatsApp</th><th>Camada independente do provedor. **Evolution** (não oficial, Baileys) só em homologação, com número separado do comercial. **Cloud API da Meta** em produção. Trocar = mudar `whatsapp.provider`.</th></tr>
+<tr><th>Painel</th><th>FastAPI + Jinja2 + SSE, mesmo banco. Menus: Visão geral, Conversas, Em andamento, Encaminhados, Sem resposta, Base de conhecimento, Páginas, Testar IA, Configurações, Auditoria, Logs.</th></tr>
+<tr><th>Configuração pelo painel</th><th>Campos simples (saudação, mensagens, frequência) valem na hora. Campos que mudam o motor (modelo, estilo, verificação, trechos) entram em **quarentena**: valem só no Testar IA até serem aprovados.</th></tr>
+<tr><th>Avaliação</th><th>Correta, incorreta, incompleta, informação inventada, encaminhamento desnecessário, problema de interpretação, problema de recuperação + resposta esperada. Alimenta auditoria e melhoria semanal; **não muda a base**.</th></tr>
+<tr><th>Relatórios</th><th>Perguntas mais frequentes (por tema) e informações ausentes no site; exportação de conversas em CSV.</th></tr>
+<tr><th>Modos</th><th>**TESTE** (nada sai; equivale a AL3) · **HOMOLOGAÇÃO** (número e chat de teste; AL4) · **PRODUÇÃO** (só depois da aprovação AL4 registrada no painel; AL5).</th></tr>
+<tr><th>Banco</th><th>SQLite com FTS5 nesta versão (instalação pequena, prevista no §8). Postgres+pgvector fica para quando o volume pedir.</th></tr>
+<tr><th>Embeddings</th><th>Opcionais (`embeddings.provedor`). Sem eles a busca é textual + sinônimos + números. Embeddings locais exigem o modelo aprovado no servidor; por API, autorização e custo documentado.</th></tr>
+<tr><th>IA</th><th>Qualquer CLI que leia o prompt pelo stdin (`claude -p`, `codex exec -`, ou um roteador de motores com envelope JSON). Nenhuma chave de API no código.</th></tr>
+</table>
+<h2>4. Critérios de aceitação (§30)</h2>
+<p>Zero afirmação comercial sem fundamento; 100% dos casos sem informação encaminhados; 100% das respostas comerciais rastreáveis; ≥ 95% de acerto nas respondíveis; sem duplicação, vazamento entre sessões ou encaminhamento de mensagem interna; recuperação após reinício e entrega ao canal certo comprovadas; latência e custo medidos. Falha crítica impede produção.</p>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://linnoff88-dev.github.io/arckhe-atende-site/">arckhe-atende-site</a></div>
+</body>
+</html>

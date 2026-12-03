@@ -75,7 +75,7 @@ atende-site/
 ### Passo 0 — Atalho: usar o kit pronto
 🧠 você
 ```bash
-git clone https://github.com/inematds/atende-site.git && cd atende-site
+git clone https://github.com/linnoff88-dev/arckhe-atende-site.git && cd atende-site
 python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/pytest -q
 ```

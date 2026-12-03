@@ -1,6 +1,6 @@
 # atende-site
 
-[![atende-site](guia/assets/banner.jpg)](https://inematds.github.io/atende-site/guia/)
+[![atende-site](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-atende-site/guia/)
 
 **🇧🇷 Português · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -8,7 +8,7 @@
 
 Seu cliente pergunta no chat do site ou no WhatsApp e recebe a resposta na hora, **tirada só do que está escrito no seu site**, com o link da página que prova. Quando o site não tem a resposta, o atende-site não inventa: passa a dúvida para o grupo dos vendedores no Telegram, e a resposta do vendedor volta para o cliente no mesmo canal. Um painel mostra as conversas, o que faltou no site e deixa você avaliar cada resposta antes de soltar o atendimento sozinho. Roda no seu servidor (Python, SQLite, Docker opcional); a IA é qualquer CLI de assinatura, como `claude -p`.
 
-📖 Guia: **https://inematds.github.io/atende-site/guia/** · 🛠️ Construir do zero: [PLAYBOOK.md](PLAYBOOK.md)
+📖 Guia: **https://linnoff88-dev.github.io/arckhe-atende-site/guia/** · 🛠️ Construir do zero: [PLAYBOOK.md](PLAYBOOK.md)
 
 🎬 Vídeo: https://www.youtube.com/watch?v=9xVqYbea6P0 · Short: https://youtube.com/shorts/AVKWa2ZjYEo
 <!-- VIDEO: entra aqui o link do vídeo explicativo -->
@@ -18,7 +18,7 @@ Seu cliente pergunta no chat do site ou no WhatsApp e recebe a resposta na hora,
 Abra o Claude Code ou o Codex numa pasta vazia e cole este pedido. A IA instala, testa com o seu site em modo teste e mostra o resultado antes de ligar qualquer coisa:
 
 ```text
-Leia o repositório https://github.com/inematds/atende-site (o README, o PLAYBOOK.md e a pasta docs). Me pergunte o endereço do site da minha empresa e se quero testar só no meu computador ou numa VPS. Instale numa pasta nova, rode os testes e me mostre o resultado. Depois colete o meu site em modo teste (nada é enviado a cliente nenhum), faça 10 perguntas que um cliente meu faria e me mostre, em linguagem simples, o que ele respondeu, com a página de cada resposta, e o que ele mandaria para o vendedor por falta de informação no site. Não ligue WhatsApp, Telegram nem o modo produção, e não mude nada no meu site, antes do meu sim.
+Leia o repositório https://github.com/linnoff88-dev/arckhe-atende-site (o README, o PLAYBOOK.md e a pasta docs). Me pergunte o endereço do site da minha empresa e se quero testar só no meu computador ou numa VPS. Instale numa pasta nova, rode os testes e me mostre o resultado. Depois colete o meu site em modo teste (nada é enviado a cliente nenhum), faça 10 perguntas que um cliente meu faria e me mostre, em linguagem simples, o que ele respondeu, com a página de cada resposta, e o que ele mandaria para o vendedor por falta de informação no site. Não ligue WhatsApp, Telegram nem o modo produção, e não mude nada no meu site, antes do meu sim.
 ```
 
 ---
@@ -70,7 +70,7 @@ Ele imprime os links: chat `http://<IP>:18080/demo`, painel `http://<IP>:18080/a
 ### Instalar numa VPS limpa
 
 ```bash
-git clone https://github.com/inematds/atende-site.git && cd atende-site
+git clone https://github.com/linnoff88-dev/arckhe-atende-site.git && cd atende-site
 cp .env.example .env && chmod 600 .env     # preencha ADMIN_SENHA e SESSAO_SEGREDO
 nano config.yaml                           # empresa.nome, empresa.url, modo
 docker compose up -d --build               # porta 127.0.0.1:8080

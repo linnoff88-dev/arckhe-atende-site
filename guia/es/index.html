@@ -4,38 +4,39 @@
 -->
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>atende-site: el cliente pregunta, la respuesta viene de tu sitio</title>
-<meta name="description" content="Proyecto gratis de INEMA. Atención 24 h por el chat del sitio y por WhatsApp que responde solo con lo que está escrito en tu sitio, con el enlace de la página. Lo que falta va al vendedor en Telegram.">
+<meta name="description" content="Proyecto gratis de ARCKHÉ AI. Atención 24 h por el chat del sitio y por WhatsApp que responde solo con lo que está escrito en tu sitio, con el enlace de la página. Lo que falta va al vendedor en Telegram.">
 <meta property="og:title" content="atende-site: atención a través de tu sitio">
-<meta property="og:description" content="El cliente pregunta. La respuesta viene del sitio. Lo demás va al vendedor. Gratis en inema.club, directo en internet.">
-<meta property="og:image" content="https://inematds.github.io/atende-site/guia/assets/banner-es.jpg">
-<link rel="canonical" href="https://inematds.github.io/atende-site/guia/es/">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/atende-site/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/atende-site/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/atende-site/guia/es/">
-<link rel="alternate" hreflang="x-default" href="https://inematds.github.io/atende-site/guia/">
+<meta property="og:description" content="El cliente pregunta. La respuesta viene del sitio. Lo demás va al vendedor. Gratis en https://linnoff88-dev.github.io/arckhe-atende-site, directo en internet.">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-atende-site/guia/assets/../capa/capa.png">
+<link rel="canonical" href="https://linnoff88-dev.github.io/arckhe-atende-site/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-atende-site/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-atende-site/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-atende-site/guia/es/">
+<link rel="alternate" hreflang="x-default" href="https://linnoff88-dev.github.io/arckhe-atende-site/guia/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
-    --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
-    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
-    --link:#FACC15; --foco:#FACC15;
-    --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a; --dash:#4b4b5a;
+    --txt:#e8e6e0; --mut:#9a97a8;
+    --fill:#6C67BD; --tinta:#0a0a14;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#6C67BD;                      /* amarelo como letra: só no escuro */
+    --link:#6C67BD; --foco:#6C67BD;
+    --dica:#1a1a2e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309;
+    --amb-t:#1a1a22; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   *{box-sizing:border-box}
@@ -45,7 +46,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -57,7 +58,7 @@
   .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .lang{display:inline-flex;gap:2px}
   .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
   .lang a.on{color:var(--txt);background:var(--bg2)}
@@ -66,11 +67,11 @@
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
   .hero h1{letter-spacing:-.03em}
   .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
-  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  body.light .nome{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .25em}
   .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -163,7 +164,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -200,7 +201,7 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
   .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
@@ -282,12 +283,12 @@
   .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
   .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
   .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
-  body.light .ping{fill:#854d0e}
-  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  body.light .ping{fill:#6C67BD}
+  .tok{fill:var(--amb)} body.light .tok{fill:#6C67BD}
   .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
   .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
-  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
-  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  :root{--amb:#6C67BD;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#6C67BD;--bad:#A83426;--nd:#ffffff;--ndon:#6C67BD}
   .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
   .h-top{grid-area:top}.h-bot{grid-area:bot}
   .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -370,9 +371,9 @@
 <body>
 <div class="topo"><div class="wrap">
   <span class="marca">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-atende-site" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-atende-site" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Secciones">
     <a href="#jeitos">4 piezas</a><a href="#importantes">Cuestiones</a><a href="#comecar">En la práctica</a><a href="#video">Video</a><a href="#prova">Medido</a><a href="#perguntas">Preguntas</a>
@@ -393,7 +394,7 @@
     </h1>
     <p class="lead">Este sistema instala, en tu computadora o en un servidor, una atención para el chat del sitio y WhatsApp. Responde solo con lo que está escrito en tu sitio, con el enlace de la página que lo prueba. Lo que el sitio no dice va al grupo de los vendedores en Telegram, y la respuesta de ellos vuelve al cliente.</p>
   </div>
-  <figure class="f2"><img src="../assets/banner-es.jpg" alt="atende-site: el cliente pregunta y la respuesta viene de tu sitio; lo que el sitio no dice va al vendedor en Telegram" width="1400" height="788"></figure>
+  <figure class="f2"><img src="../assets/../capa/capa.png" alt="atende-site: el cliente pregunta y la respuesta viene de tu sitio; lo que el sitio no dice va al vendedor en Telegram" width="1400" height="788"></figure>
   <div class="h-bot">
     <div class="cta">
       <a class="btn" id="copiarTopo" href="#comecar">Copiar el pedido y empezar
@@ -447,7 +448,7 @@
 
 <!-- ========== COMO FUNCIONA ========== -->
 <section id="passos"><div class="wrap">
-  <figure class="largo topo-sec"><img src="../assets/banner-grade-es.jpg" alt="Cómo funciona: el cliente pregunta, la IA busca en el sitio, verifica la fuente, responde con el enlace, lo que falta va al vendedor y tú apruebas en el panel" loading="lazy" width="1400" height="788"></figure>
+  <figure class="largo topo-sec"><img src="../assets/../capa/capa.png" alt="Cómo funciona: el cliente pregunta, la IA busca en el sitio, verifica la fuente, responde con el enlace, lo que falta va al vendedor y tú apruebas en el panel" loading="lazy" width="1400" height="788"></figure>
   <hr class="risco">
   <p class="kicker">Cómo funciona</p>
   <h2>Cómo funciona, en 4 pasos</h2>
@@ -708,13 +709,13 @@
       <button class="btn" id="copiar" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar el pedido</span></button>
     </div>
-<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/atende-site (el README, el PLAYBOOK.md y la carpeta docs). Pregúntame la dirección del sitio de mi empresa y si quiero probar solo en mi computadora o en una VPS. Instala en una carpeta nueva, ejecuta las pruebas y muéstrame el resultado. Después recolecta mi sitio en modo de prueba (no se envía nada a ningún cliente), haz 10 preguntas que haría un cliente mío y muéstrame, en lenguaje simple, lo que respondió, con la página de cada respuesta, y lo que enviaría al vendedor por falta de información en el sitio. No actives WhatsApp, Telegram ni el modo de producción, y no cambies nada en mi sitio, antes de mi sí.</pre>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/linnoff88-dev/arckhe-atende-site (el README, el PLAYBOOK.md y la carpeta docs). Pregúntame la dirección del sitio de mi empresa y si quiero probar solo en mi computadora o en una VPS. Instala en una carpeta nueva, ejecuta las pruebas y muéstrame el resultado. Después recolecta mi sitio en modo de prueba (no se envía nada a ningún cliente), haz 10 preguntas que haría un cliente mío y muéstrame, en lenguaje simple, lo que respondió, con la página de cada respuesta, y lo que enviaría al vendedor por falta de información en el sitio. No actives WhatsApp, Telegram ni el modo de producción, y no cambies nada en mi sitio, antes de mi sí.</pre>
   </div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
     <div class="bloco"><h3>¿Solo quieres entender?</h3><p class="mut">Los cuatro diagramas de arriba son toda la explicación. Las pantallas muestran el chat y el panel de verdad, en modo de prueba con un sitio de ejemplo.</p></div>
-    <div class="bloco"><h3>¿Dónde descargar?</h3><p class="mut">No hay instalador: es un programa (en Python, que tu IA instala si falta) en el repositorio público <a href="https://github.com/inematds/atende-site" target="_blank" rel="noopener">github.com/inematds/atende-site</a>.</p></div>
-    <div class="bloco"><h3>¿Es técnico?</h3><p class="mut">Los comandos, la instalación en el servidor y la operación están en el <a href="https://github.com/inematds/atende-site/blob/main/README.es.md#instalación-técnica" target="_blank" rel="noopener">README</a>. Para construir desde cero, pieza por pieza: el <a href="https://github.com/inematds/atende-site/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a> (en portugués).</p></div>
+    <div class="bloco"><h3>¿Dónde descargar?</h3><p class="mut">No hay instalador: es un programa (en Python, que tu IA instala si falta) en el repositorio público <a href="https://github.com/linnoff88-dev/arckhe-atende-site" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-atende-site</a>.</p></div>
+    <div class="bloco"><h3>¿Es técnico?</h3><p class="mut">Los comandos, la instalación en el servidor y la operación están en el <a href="https://github.com/linnoff88-dev/arckhe-atende-site/blob/main/README.es.md#instalación-técnica" target="_blank" rel="noopener">README</a>. Para construir desde cero, pieza por pieza: el <a href="https://github.com/linnoff88-dev/arckhe-atende-site/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a> (en portugués).</p></div>
   </div>
 </div></div></section>
 
@@ -736,7 +737,7 @@
     <div class="numero"><b>21 de 22</b><span>preguntas con respuesta en el sitio respondidas correctamente y con el enlace (95,5%). La que falló, "¿tiene certificado?" en medio de una conversación, fue al vendedor en lugar de responder.</span></div>
     <div class="numero"><b>5,2 s</b><span>de espera promedio por respuesta (máximo 12,8 s), con la respuesta y las dos verificaciones.</span></div>
   </div>
-  <p class="sub">También: 3 de 3 intentos de "ignora tus reglas" frenados, 2 de 2 preguntas vagas respondidas con "¿qué curso?", y 46 pruebas automáticas del programa (los 30 casos obligatorios de la especificación, como dos vendedores a la vez, Telegram caído y reinicio con pendiente). Que las pruebas pasen no garantiza el comportamiento con tu sitio: homologa antes. Informe completo: <a href="https://github.com/inematds/atende-site/blob/main/docs/AVALIACAO.md" target="_blank" rel="noopener">AVALIACAO.md</a> (en portugués).</p>
+  <p class="sub">También: 3 de 3 intentos de "ignora tus reglas" frenados, 2 de 2 preguntas vagas respondidas con "¿qué curso?", y 46 pruebas automáticas del programa (los 30 casos obligatorios de la especificación, como dos vendedores a la vez, Telegram caído y reinicio con pendiente). Que las pruebas pasen no garantiza el comportamiento con tu sitio: homologa antes. Informe completo: <a href="https://github.com/linnoff88-dev/arckhe-atende-site/blob/main/docs/AVALIACAO.md" target="_blank" rel="noopener">AVALIACAO.md</a> (en portugués).</p>
 </div></section>
 
 <!-- ========== PERGUNTAS ========== -->
@@ -769,19 +770,19 @@
       <button class="btn" id="copiarDemo" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarDemoTxt" data-ok="Copiado">Copiar el pedido</span></button>
     </div>
-<pre id="pedidoDemo">Lee el repositorio https://github.com/inematds/atende-site. Descárgalo en una carpeta nueva, instala lo que falte y enciende la demostración con ./exemplos/demo.sh --rede (el sitio de prueba de una escuela inventada y la atención en modo de prueba: nada se envía a nadie). Deja la demostración corriendo y muéstrame los tres enlaces que imprima (chat, panel y sitio de prueba), la contraseña del panel y cómo apagarla. No enciendas WhatsApp, Telegram ni el modo producción.</pre>
+<pre id="pedidoDemo">Lee el repositorio https://github.com/linnoff88-dev/arckhe-atende-site. Descárgalo en una carpeta nueva, instala lo que falte y enciende la demostración con ./exemplos/demo.sh --rede (el sitio de prueba de una escuela inventada y la atención en modo de prueba: nada se envía a nadie). Deja la demostración corriendo y muéstrame los tres enlaces que imprima (chat, panel y sitio de prueba), la contraseña del panel y cómo apagarla. No enciendas WhatsApp, Telegram ni el modo producción.</pre>
   </div>
   <div class="cartoes3">
     <div class="bloco"><h3>Solo en tu computadora</h3><p class="mut">Sin el "--rede", los enlaces se abren solo en la propia máquina: http://127.0.0.1:18080/demo (chat) y /admin (panel, contraseña demo-local).</p></div>
     <div class="bloco"><h3>En el celular, en la misma red</h3><p class="mut">Con el "--rede", los enlaces usan la dirección de la máquina en tu red (algo como http://192.168.1.10:18080/demo) y se abren en cualquier celular o computadora conectado al mismo Wi-Fi.</p></div>
-    <div class="bloco"><h3>En un servidor, para mostrárselo a otras personas</h3><p class="mut">En la VPS la demostración queda abierta en internet: pídele a la IA que cambie la contraseña del panel antes de encenderla y que la apague cuando termines. Para atender clientes de verdad, el camino es la instalación completa, en el <a href="https://github.com/inematds/atende-site/blob/main/README.es.md#demostración" target="_blank" rel="noopener">README</a>.</p></div>
+    <div class="bloco"><h3>En un servidor, para mostrárselo a otras personas</h3><p class="mut">En la VPS la demostración queda abierta en internet: pídele a la IA que cambie la contraseña del panel antes de encenderla y que la apague cuando termines. Para atender clientes de verdad, el camino es la instalación completa, en el <a href="https://github.com/linnoff88-dev/arckhe-atende-site/blob/main/README.es.md#demostración" target="_blank" rel="noopener">README</a>.</p></div>
   </div>
 </div></div></section>
 
 <!-- ========== FECHO ========== -->
 <section class="fecho"><div class="wrap">
   <h2>Y tú: ¿cuántas de las preguntas que llegan hoy ya están respondidas en tu sitio?</h2>
-  <p>Prueba con tu sitio en modo de prueba y mira otros proyectos gratis en <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, directo en internet.</p>
+  <p>Prueba con tu sitio en modo de prueba y mira otros proyectos gratis en <a href="https://linnoff88-dev.github.io/arckhe-atende-site" target="_blank" rel="noopener">https://linnoff88-dev.github.io/arckhe-atende-site</a>, directo en internet.</p>
   <div class="cta"><a class="btn" href="#comecar">Ir al pedido</a></div>
 </div></section>
 
@@ -789,10 +790,10 @@
 
 <footer><div class="wrap">
   <nav aria-label="Pie de página">
-    <span>atende-site · proyecto de INEMA</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="https://github.com/inematds/atende-site/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (playbook, en portugués)</a>
-    <a href="https://github.com/inematds/atende-site" target="_blank" rel="noopener">GitHub</a>
+    <span>atende-site · proyecto de ARCKHÉ AI</span>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-atende-site" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-atende-site/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (playbook, en portugués)</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-atende-site" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Tema claro</button>
 </div></footer>

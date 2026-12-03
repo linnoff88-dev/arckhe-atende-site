@@ -1,6 +1,6 @@
 # atende-site
 
-[![atende-site](guia/assets/banner-es.jpg)](https://inematds.github.io/atende-site/guia/es/)
+[![atende-site](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-atende-site/guia/es/)
 
 **[🇧🇷 Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 Español**
 
@@ -8,7 +8,7 @@
 
 Tu cliente pregunta en el chat del sitio o por WhatsApp y recibe la respuesta al instante, **sacada solo de lo que está escrito en tu sitio**, con el enlace de la página que lo prueba. Cuando el sitio no tiene la respuesta, atende-site no inventa: pasa la duda al grupo de los vendedores en Telegram, y la respuesta del vendedor vuelve al cliente por el mismo canal. Un panel muestra las conversaciones, lo que faltó en el sitio y te deja evaluar cada respuesta antes de soltar la atención por sí sola. Corre en tu servidor (Python, SQLite, Docker opcional); la IA es cualquier CLI de suscripción, como `claude -p`.
 
-📖 Guía: **https://inematds.github.io/atende-site/guia/es/** · 🛠️ Construir desde cero: [PLAYBOOK.md](PLAYBOOK.md) (en portugués)
+📖 Guía: **https://linnoff88-dev.github.io/arckhe-atende-site/guia/es/** · 🛠️ Construir desde cero: [PLAYBOOK.md](PLAYBOOK.md) (en portugués)
 
 🎬 Video: https://www.youtube.com/watch?v=9xVqYbea6P0 · Short: https://youtube.com/shorts/AVKWa2ZjYEo · en portugués
 <!-- VIDEO: entra aqui o link do vídeo explicativo -->
@@ -18,7 +18,7 @@ Tu cliente pregunta en el chat del sitio o por WhatsApp y recibe la respuesta al
 Abre Claude Code o Codex en una carpeta vacía y pega este pedido. La IA lo instala, lo prueba con tu sitio en modo prueba y te muestra el resultado antes de activar nada:
 
 ```text
-Lee el repositorio https://github.com/inematds/atende-site (el README, el PLAYBOOK.md y la carpeta docs). Pregúntame la dirección del sitio de mi empresa y si quiero probar solo en mi computadora o en una VPS. Instálalo en una carpeta nueva, ejecuta las pruebas y muéstrame el resultado. Después recoge mi sitio en modo prueba (no se envía nada a ningún cliente), haz 10 preguntas que haría un cliente mío y muéstrame, en lenguaje simple, qué respondió, con la página de cada respuesta, y qué enviaría al vendedor por falta de información en el sitio. No actives WhatsApp, Telegram ni el modo producción, y no cambies nada en mi sitio, antes de mi sí.
+Lee el repositorio https://github.com/linnoff88-dev/arckhe-atende-site (el README, el PLAYBOOK.md y la carpeta docs). Pregúntame la dirección del sitio de mi empresa y si quiero probar solo en mi computadora o en una VPS. Instálalo en una carpeta nueva, ejecuta las pruebas y muéstrame el resultado. Después recoge mi sitio en modo prueba (no se envía nada a ningún cliente), haz 10 preguntas que haría un cliente mío y muéstrame, en lenguaje simple, qué respondió, con la página de cada respuesta, y qué enviaría al vendedor por falta de información en el sitio. No actives WhatsApp, Telegram ni el modo producción, y no cambies nada en mi sitio, antes de mi sí.
 ```
 
 ---
@@ -70,7 +70,7 @@ Imprime los enlaces: chat `http://<IP>:18080/demo`, panel `http://<IP>:18080/adm
 ### Instalar en un VPS limpio
 
 ```bash
-git clone https://github.com/inematds/atende-site.git && cd atende-site
+git clone https://github.com/linnoff88-dev/arckhe-atende-site.git && cd atende-site
 cp .env.example .env && chmod 600 .env     # preencha ADMIN_SENHA e SESSAO_SEGREDO
 nano config.yaml                           # empresa.nome, empresa.url, modo
 docker compose up -d --build               # porta 127.0.0.1:8080

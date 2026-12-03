@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whatsapp — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-atende-site/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:2.5rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:.5rem auto;max-width:700px}
+.wrap{max-width:820px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.25rem;margin:1.5rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.2rem}
+.wrap li{margin:.4rem 0}
+.wrap a{color:#697B93}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>Whatsapp</h1><p>ARCKHÉ AI</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-atende-site/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-atende-site/prompts/">Prompts</a><a href="https://linnoff88-dev.github.io/arckhe-atende-site/docs/">Docs</a></div>
+<div class="wrap">
+<p>O motor não conhece o provedor: troque em <code>whatsapp.provider</code>.</p>
+<h2>Evolution (homologação)</h2>
+<p>⚠️ Integração <strong>não oficial</strong> (Baileys): há risco de restrição ou bloqueio do número. Use um <strong>número separado</strong> do comercial.</p>
+<p>1. Suba a Evolution API e crie a instância <code>atendimento</code> (nome em <code>whatsapp.evolution.instance</code>).</p>
+<p>2. <code>.env</code>: <code>EVOLUTION_URL</code>, <code>EVOLUTION_API_KEY</code>, <code>WHATSAPP_SEGREDO_WEBHOOK</code>.</p>
+<p>3. Webhook da instância: <code>https://SEU-DOMINIO/webhook/whatsapp?segredo=<WHATSAPP_SEGREDO_WEBHOOK></code>, evento <code>MESSAGES_UPSERT</code>.</p>
+<p>4. <code>config.yaml</code>: <code>whatsapp.enabled: true</code>, <code>provider: evolution</code>, <code>modo: homologacao</code>.</p>
+<h2>Cloud API da Meta (produção)</h2>
+<p>1. App em developers.facebook.com → produto WhatsApp → número de telefone (anote o *Phone number ID*) e token permanente de usuário de sistema.</p>
+<p>2. Webhook: URL <code>https://SEU-DOMINIO/webhook/whatsapp</code>, *verify token* = <code>META_VERIFY_TOKEN</code>; assine o campo <code>messages</code>.</p>
+<p>3. <code>.env</code>: <code>META_PHONE_ID</code>, <code>META_TOKEN</code>, <code>META_APP_SECRET</code> (valida a assinatura <code>X-Hub-Signature-256</code>), <code>META_VERIFY_TOKEN</code>.</p>
+<p>4. <code>whatsapp.provider: meta</code>.</p>
+<h2>Regras atendidas</h2>
+<ul>
+<li>Webhook autenticado (segredo na URL na Evolution; HMAC da Meta).</li>
+<li>Deduplicação pelo id da mensagem; mensagens de grupo e enviadas por nós são ignoradas.</li>
+<li>Só texto: áudio, imagem e documento recebem a mensagem <code>atendimento.mensagem_midia</code>.</li>
+<li>Envio pela fila com até 5 tentativas (10 s, 1 min, 5 min, 15 min, 1 h). Falha definitiva de resposta humana → conversa em <code>resposta_pendente</code> e aviso ao vendedor.</li>
+<li>Janela de 24 h da Meta: fora dela só com template aprovado. Esta versão não envia templates; respostas humanas fora da janela falham e o vendedor é avisado.</li>
+</ul>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://linnoff88-dev.github.io/arckhe-atende-site/">arckhe-atende-site</a></div>
+</body>
+</html>

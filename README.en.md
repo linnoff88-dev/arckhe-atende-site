@@ -1,6 +1,6 @@
 # atende-site
 
-[![atende-site](guia/assets/banner-en.jpg)](https://inematds.github.io/atende-site/guia/en/)
+[![atende-site](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-atende-site/guia/en/)
 
 **[🇧🇷 Português](README.md) · 🇺🇸 English · 🇪🇸 [Español](README.es.md)**
 
@@ -8,7 +8,7 @@
 
 Your customer asks a question in your website chat or on WhatsApp and gets an instant answer, **taken only from what is written on your site**, with a link to the page that proves it. When the site doesn't have the answer, atende-site doesn't make anything up: it passes the question to the salespeople's group on Telegram, and the salesperson's reply goes back to the customer on the same channel. A dashboard shows the conversations and what was missing from the site, and lets you rate each answer before you let the assistant run on its own. It runs on your server (Python, SQLite, optional Docker); the AI is any subscription CLI, such as `claude -p`.
 
-📖 Guide: **https://inematds.github.io/atende-site/guia/en/** · 🛠️ Build from scratch: [PLAYBOOK.md](PLAYBOOK.md) (in Portuguese)
+📖 Guide: **https://linnoff88-dev.github.io/arckhe-atende-site/guia/en/** · 🛠️ Build from scratch: [PLAYBOOK.md](PLAYBOOK.md) (in Portuguese)
 
 🎬 Video: https://www.youtube.com/watch?v=9xVqYbea6P0 · Short: https://youtube.com/shorts/AVKWa2ZjYEo · in Portuguese
 <!-- VIDEO: entra aqui o link do vídeo explicativo -->
@@ -18,7 +18,7 @@ Your customer asks a question in your website chat or on WhatsApp and gets an in
 Open Claude Code or Codex in an empty folder and paste this request. The AI installs it, tests it with your website in test mode and shows you the result before turning anything on:
 
 ```text
-Read the repository https://github.com/inematds/atende-site (the README, PLAYBOOK.md and the docs folder). Ask me for my company's website address and whether I want to test only on my computer or on a VPS. Install it in a new folder, run the tests and show me the result. Then collect my website in test mode (nothing is sent to any customer), ask 10 questions one of my customers would ask and show me, in plain language, what it answered, with the page behind each answer, and what it would send to a salesperson because the information is missing from the site. Do not turn on WhatsApp, Telegram or production mode, and do not change anything on my website, before I say yes.
+Read the repository https://github.com/linnoff88-dev/arckhe-atende-site (the README, PLAYBOOK.md and the docs folder). Ask me for my company's website address and whether I want to test only on my computer or on a VPS. Install it in a new folder, run the tests and show me the result. Then collect my website in test mode (nothing is sent to any customer), ask 10 questions one of my customers would ask and show me, in plain language, what it answered, with the page behind each answer, and what it would send to a salesperson because the information is missing from the site. Do not turn on WhatsApp, Telegram or production mode, and do not change anything on my website, before I say yes.
 ```
 
 ---
@@ -70,7 +70,7 @@ It prints the links: chat `http://<IP>:18080/demo`, dashboard `http://<IP>:18080
 ### Install on a clean VPS
 
 ```bash
-git clone https://github.com/inematds/atende-site.git && cd atende-site
+git clone https://github.com/linnoff88-dev/arckhe-atende-site.git && cd atende-site
 cp .env.example .env && chmod 600 .env     # preencha ADMIN_SENHA e SESSAO_SEGREDO
 nano config.yaml                           # empresa.nome, empresa.url, modo
 docker compose up -d --build               # porta 127.0.0.1:8080
