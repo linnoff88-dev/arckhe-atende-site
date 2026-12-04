@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head>
 <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block titulo %}Painel{% endblock %} · atende-site</title>
-<link rel="stylesheet" href="/admin/static/painel.css?v=0.1.1"></head>
+<link rel="stylesheet" href="/"></head>
 <body data-auto="{% block auto %}0{% endblock %}">
 <aside class="menu">
   <div class="marca">atende<b>-site</b><small>{{ empresa }}</small></div>
@@ -15,7 +15,7 @@
     {% for chave, url, nome in itens %}<a href="{{ url }}" class="{{ 'ativo' if aba == chave or (aba=='conversa' and chave=='conversas') else '' }}">{{ nome }}</a>{% endfor %}
   </nav>
   <div class="vivo" id="vivo">● ao vivo</div>
-  <a class="sair" href="/admin/sair">Sair</a>
+  <a class="sair" href="/">Sair</a>
 </aside>
 <main>{% block corpo %}{% endblock %}</main>
 <script>

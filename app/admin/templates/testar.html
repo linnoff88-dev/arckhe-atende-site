@@ -3,7 +3,7 @@
 {% if quarentena %}<p class="alerta">Há mudanças em quarentena: este teste já usa a configuração nova.</p>{% endif %}
 <form method="post" class="busca"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="sessao" value="{{ sessao or '' }}">
 <input name="pergunta" value="" placeholder="Pergunte como um cliente (ex.: o curso tem certificado?)" autofocus required><button>Perguntar</button>
-{% if sessao %}<a class="botao sec" href="/admin/testar">Nova conversa</a>{% endif %}</form>
+{% if sessao %}<a class="botao sec" href="/">Nova conversa</a>{% endif %}</form>
 {% if hist %}<div class="chat">{% for m in hist %}<div class="balao b-{{ m.autor }}"><p>{{ m.texto }}</p></div>{% endfor %}</div>{% endif %}
 {% if r %}<div class="cartao"><h2>Decisão: {{ r.status }}</h2>{% if r.motivo %}<p>Motivo: {{ r.motivo }}</p>{% endif %}
 {% for f in r.fontes or [] %}<div class="fonte">📄 {{ f.url }}<br>“{{ f.evidencia }}” <code>{{ f.bloco_id }}</code></div>{% endfor %}

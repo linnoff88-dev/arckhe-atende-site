@@ -1,6 +1,6 @@
 # atende-site
 
-[![atende-site](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-atende-site/guia/en/)
+[![atende-site](https://linnoff88-dev.github.io/arckhe-atende-site/guia/)](https://linnoff88-dev.github.io/arckhe-atende-site/guia/en/)
 
 **[🇧🇷 Português](README.md) · 🇺🇸 English · 🇪🇸 [Español](README.es.md)**
 
